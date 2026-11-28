@@ -10,6 +10,10 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = {
+    r"notes\h2-census.md": [
+        "例外度", "25", "66", "1738" if False else "1,738", "零平衡分裂", "留出",
+        "h2-census.py", "h2-criterion.py", "h2-defect.py",
+    ],
     "README.zh.md": ["例外轨道", "h2-gap.py", "CM 阿贝尔簇那一半", "1,843,142", "1,843,141", "sheet-stable.py", "400", "x5-thesis-quote.txt", "Teorema 2.1.4", "类型级外部核对"],
     "README.md": [
         "1,843,141", "822,935,947", "265,640,915,401", "Teorema 2.1.4",

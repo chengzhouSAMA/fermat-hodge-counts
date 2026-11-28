@@ -18,6 +18,10 @@ CHECKS = [
     ("h2-anatomy.py", "ANATOMY_OK"),
     ("h2-anatomy33.py", "ANATOMY33_OK"),
     ("h2-verify33.py", "VERIFY33_OK"),
+    ("h2-census.py", "CENSUS_OK"),
+    # h2-criterion.py is a slow lane (scans m=3..72); run it by hand:
+    #   python notes/h2-criterion.py  -> CRITERION_OK
+    ("h2-defect.py", "DEFECT_OK"),
     ("verify-docs.py", "DOCS_OK"),
 ]
 
@@ -40,7 +44,7 @@ for rel, needle in [("README.zh.md", "例外轨道"), ("README.zh.md", "h2-gap.p
                     ("notes/h2-orbit-44.md", "1, 23"),
                     ("notes/h2-orbit-44.md", "解剖"),
                     ("notes/h2-residue.md", "残余量"),
-                    ("notes/h2-residue.md", "全空间")]:
+                    ("notes/h2-residue.md", "全空间"), ("notes/h2-census.md", "例外度")]:
     text = io.open(os.path.join(ROOT, rel), encoding="utf-8").read()
     if needle not in text:
         ok = False
