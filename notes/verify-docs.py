@@ -41,6 +41,9 @@ DOCS = {
     r"notes\x5-thesis-quote.txt": [
         "20 + 180 + 180 + 20 = 400", "B_m^n", "orbit size", "Teorema 2.1.4", "dim_Q Hdg^{2,2}_prim(X_m^4) = |B_m^4|",
     ],
+    r"notes\h2-residue.md": [
+        "2m", "残余量", "990", "2,880", "7,200", "h2-anatomy33.py",
+    ],
 }
 
 ok = True
