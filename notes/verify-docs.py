@@ -10,10 +10,14 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = {
-    "README.zh.md": ["1,843,142", "1,843,141", "sheet-stable.py", "400", "x5-thesis-quote.txt", "Teorema 2.1.4", "类型级外部核对"],
+    "README.zh.md": ["CM 阿贝尔簇那一半", "1,843,142", "1,843,141", "sheet-stable.py", "400", "x5-thesis-quote.txt", "Teorema 2.1.4", "类型级外部核对"],
     "README.md": [
         "1,843,141", "822,935,947", "265,640,915,401", "Teorema 2.1.4",
-        "README.zh.md", "DeepSeek V4.1 Flash", "DSH V41 Pro",
+        "README.zh.md", "DeepSeek V4.1 Flash", "The CM case", "DSH V41 Pro",
+    ],
+    r"notes\cm-theorem-2026.md": [
+        "2608.18134", "2026-10-06", "H2", "H3", "1,843,141",
+        "does not assert that the mathematical statement is false",
     ],
     r"notes\hodge-classes-count-2026-11-22.md": [
         "1,843,142", "400", "1,751", "Kang", "X_44^6", "20 + 180 + 180 + 20", "Teorema 2.1.4", "|B_m^4|",

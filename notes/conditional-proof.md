@@ -121,3 +121,9 @@ cd notes && python x44-6-checks.py         # 29,610 类型 × 20 单位复查 + 
 cd notes && python diamond44.py            # 中间 Hodge 菱形
 cd lean  && .\toolchain\lean-4.36.0-windows\bin\lean.exe HodgeSheet.lean   # 只有中间页（机器证明）
 ```
+
+## 更新（2026-11-28）：H3 的新出处
+
+`openai/math` 仓库的《The rational Hodge conjecture for CM abelian varieties》（OpenAI，2026-10-06）主定理即：复 CM 阿贝尔簇上每个有理 Hodge 类都是代数类类的有理线性组合。H3 现可指向此文（原先指向 Deligne 1982）。该文证明未核，只用陈述。
+
+同时注意：强形式的 H2（逐 α 直接和项）若对所有 (m,n) 成立，会立刻给出所有 Fermat 超曲面的 HC，而偶数度四维簇尚未闭合（Jumagulov 附录 D 交给 companion，偶数区到 250 度仍有 40 个存活轨道）。故 H2 不能靠一般原理补上。详见 [cm-theorem-2026.md](cm-theorem-2026.md)。

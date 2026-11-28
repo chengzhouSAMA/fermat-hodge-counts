@@ -121,6 +121,14 @@ The count above does not make the case covered. Aoki's criterion — $m = 4$, or
 - Hypothesis H2 of the conditional reduction in [notes/conditional-proof.md](notes/conditional-proof.md): that every middle-page eigenspace is a direct summand of $H^{2p}$ of a CM abelian variety. The literature leads are Shioda 1979 and Ran 1981; neither original was read, so both stay marked unverified.
 - Whether $X^4_{44}$ is already settled in print. Jumagulov covers odd degrees only; the companion paper on even degrees was not read. An earlier note in this package credited the case to Kang, which could not be sourced and was withdrawn.
 
+## The CM case
+
+The preprint *The rational Hodge conjecture for CM abelian varieties* (OpenAI, 6 October 2026, in the `openai/math` repository) proves that every rational Hodge class on a complex abelian variety with complex multiplication is a rational combination of algebraic cycle classes. In the conditional reduction of [notes/conditional-proof.md](notes/conditional-proof.md) this replaces Deligne 1982 as the source of H3; the proof of that preprint was not checked here, only its statement is used.
+
+It also sharpens what is missing. If H2 held for every $(m,n)$, the reduction would prove the Hodge conjecture for every Fermat hypersurface. Even-degree fourfolds are not settled in the published record — the same paper's appendix defers them to a companion, reporting forty primitive orbits still surviving up to degree 250 — so H2 cannot be closed by a general principle. It has to be built case by case, which is what the explicit Fermat literature has been doing since the 1990s.
+
+The numbers point the same way. `notes/level-n4.py` counts stable types by level: at $m=44$ the types using at most two distinct entries cover 421 of 1,843,141 dimensions (0.023 per cent), and in dimension six 1,471 of 822,935,947. Constructions that run through products of two Fermat curves cannot reach the rest. See [notes/cm-theorem-2026.md](notes/cm-theorem-2026.md).
+
 ## Running it
 
 Python 3 is enough for the counts; Lean is needed only for the formal lemma.

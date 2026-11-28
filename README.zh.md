@@ -312,6 +312,14 @@ $m\le6$ 时单位群只有 $\{\pm1\}$，而 $-1$ 保页（$\sum r_i$ 与 $8m-\su
 - 外部核对：`notes/literature-census.py` + `notes/jumagulov-table11.tsv`，9 个 level 与已发表 census 逐位吻合（exit 0）。
 - 三条更正：撤回「Kang 已证 Fermat 四维簇」与「次数 $<65$ 除 $44/51/52$」；$X^4_{44}$（偶数度）状态改为**未核实**；$X^6_{44}$ 只能说「本包未证」，不能说「文献未证」。
 
+## CM 阿贝尔簇那一半（2026-10-06 预印本）
+
+`openai/math` 仓库的《The rational Hodge conjecture for CM abelian varieties》（2026-10-06）证明了：复 CM 阿贝尔簇上每个有理 Hodge 类都是代数类类的有理线性组合。本仓的条件证明里，H3 本来引用 Deligne 1982，现在可以直接指向这篇——只要它站得住，H3 就不再是缺口。
+
+剩下的 H2 反而更清楚了。若 H2 对所有 $(m,n)$ 成立，则 H1+H2+H3 立刻给出所有 Fermat 超曲面的 HC；但偶数度四维簇在 Jumagulov（arXiv:2608.18134）附录 D 里明确交给 companion paper，偶数区到 250 度仍有 40 个 primitive 轨道存活。所以强形式的 H2 不可能靠一般原理补上，必须逐情形构造。
+
+数值上也不乐观：`notes/level-n4.py` 显示 $m=44$ 时「level ≤ 2」（最多两条 Fermat 曲线）只覆盖 421 / 1,843,141 维，占 0.023%；六维是 1,471 / 822,935,947。详见 [notes/cm-theorem-2026.md](notes/cm-theorem-2026.md)。
+
 ## 制作说明
 
 本仓库的计算、脚本、论文与报告，是在 DeepSeek V4.1 Flash 模型搭配 DSH V41 Pro 插件（dsh-v41-pro）的会话中完成的。所有数字都由仓库内脚本产生，并已从干净克隆重跑；无法核实的部分一律标为未核实，不写成结果。
