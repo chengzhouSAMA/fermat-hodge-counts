@@ -129,6 +129,18 @@ It also sharpens what is missing. If H2 held for every $(m,n)$, the reduction wo
 
 Level statistics look discouraging but prove less than they seem. `notes/level-n4.py` counts stable types by level: at $m=44$ the types using at most two distinct entries cover 421 of 1,843,141 dimensions (0.023 per cent), and in dimension six 1,471 of 822,935,947. That refutes only constructions through one or two Fermat curves: a product of $p$ curves carries characters of level at most $3p$, and `notes/h2-check.py` shows $3p$ already covers every stable type in both dimensions (100 per cent). Level counting therefore cannot rule out general curve-product constructions; see H2.4 in [notes/h2-ledger.md](notes/h2-ledger.md).
 
+## The exceptional orbit
+
+Shioda's Theorem 2.2 with $n=4$, $r=s=2$ turns a fourfold Hodge character into a join of two surface Hodge characters ($b_3+c_3\equiv0$). `notes/h2-split.py` decides, for every stable type, whether such a split exists; `notes/h2-gap.py` tabulates the coverage and groups the failures into Galois orbits.
+
+| degree | stable types | split in one step | gap | share |
+|---|---|---|---|---|
+| 5,6,7,8,9,10,12,14,16,18,21,22,24 | — | all | 0 | 0% |
+| 33 | 990 | 986 | 2,880 / 554,720 | 0.5165% |
+| 44 | 3,164 | 3,154 | 7,200 / 1,843,141 | 0.3906% |
+
+Both gaps are a **single Galois orbit**: four types at $m=33$, ten types at $m=44$ (first $(1,12,23,26,34,36)$), orbit size 720. The $m=33$ gap is consistent with Table 11 ($\mathrm{orb}=104$, $D=102$, $QD=1$, $Ap=1$): we count 104 orbits, 103 of which split. Lifting the exceptional types to $2m$ leaves them unstable-free but still unsplit (0/14 for both the 3+3 and the 2+4 routes). These statements bound the reach of the criterion, not the algebraicity of the classes.
+
 ## Running it
 
 Python 3 is enough for the counts; Lean is needed only for the formal lemma.
