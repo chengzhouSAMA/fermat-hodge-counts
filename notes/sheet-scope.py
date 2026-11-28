@@ -10,8 +10,10 @@ Prediction: types flagged at k != 4 die under the full unit group.
 """
 import runpy
 from math import gcd
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
 
-D = runpy.run_path("hodge-number.py")
+D = runpy.run_path(os.path.join(HERE, "hodge-number.py"))
 m, n = 44, 6
 units = [u for u in range(1, m) if gcd(u, m) == 1]
 

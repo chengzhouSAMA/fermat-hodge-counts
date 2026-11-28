@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """Structural checks for the two manuscripts (paper-zh.md, paper-en.md)."""
 import io, re, sys
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 fails = []
 
@@ -11,8 +13,8 @@ def check(name, cond, extra=""):
         fails.append(name)
 
 
-zh = io.open("../paper-zh.md", encoding="utf-8", newline="").read()
-en = io.open("../paper-en.md", encoding="utf-8", newline="").read()
+zh = io.open(os.path.join(HERE, os.pardir, "paper-zh.md"), encoding="utf-8", newline="").read()
+en = io.open(os.path.join(HERE, os.pardir, "paper-en.md"), encoding="utf-8", newline="").read()
 
 for tag, s in (("zh", zh), ("en", en)):
     check(tag + " no U+FFFD", "\ufffd" not in s)

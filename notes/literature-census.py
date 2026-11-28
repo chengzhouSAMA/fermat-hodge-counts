@@ -3,10 +3,10 @@
 Their column `orb` = number of Galois orbits of stable multiset types.  We recompute
 those orbits from scratch (no use of hodge-number.py) and compare level by level.
 """
-import io, sys, time
+import io, os, sys, time
 from math import gcd
 
-TSV = "jumagulov-table11.tsv"
+TSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "jumagulov-table11.tsv")
 
 
 def load_paper():

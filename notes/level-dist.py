@@ -1,8 +1,10 @@
 import runpy
 from collections import Counter
 from math import factorial
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
 
-D = runpy.run_path("hodge-number.py")
+D = runpy.run_path(os.path.join(HERE, "hodge-number.py"))
 
 def orbit(t):
     s = factorial(len(t))

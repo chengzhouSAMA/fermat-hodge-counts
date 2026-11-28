@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 """Re-run the X_44^6 count and assert the published numbers."""
 import runpy, sys
-h = runpy.run_path("hodge-number.py")
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
+h = runpy.run_path(os.path.join(HERE, "hodge-number.py"))
 r = h["scan"](44, 6)
 checks = [("dim_q", r["dim_q"], 822935947),
           ("nstab", r["nstab"], 29610),

@@ -10,10 +10,12 @@
 usage: python ordered-check.py
 """
 import runpy
+import os
 import sys
+HERE = os.path.dirname(os.path.abspath(__file__))
 from math import gcd
 
-D = runpy.run_path("hodge-number.py")
+D = runpy.run_path(os.path.join(HERE, "hodge-number.py"))
 scan = D["scan"]
 
 

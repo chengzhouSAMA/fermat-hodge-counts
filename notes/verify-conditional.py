@@ -1,9 +1,11 @@
 """Recompute the numbers quoted in conditional-proof.md; check wording and encoding."""
 import io, runpy, sys
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
 
-hn = runpy.run_path("hodge-number.py")
+hn = runpy.run_path(os.path.join(HERE, "hodge-number.py"))
 res = hn["scan"](44, 6)
-doc = io.open("conditional-proof.md", encoding="utf-8").read()
+doc = io.open(os.path.join(HERE, "conditional-proof.md"), encoding="utf-8").read()
 
 total = 2 * 32224114 + 2 * 5536791413 + 2 * 62084926672 + 130333031003
 

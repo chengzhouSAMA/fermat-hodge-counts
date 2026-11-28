@@ -11,10 +11,13 @@ This script (a) gets those counts from the type enumeration in hodge-number.py,
 (c) checks the extreme term against Griffiths' closed form
     h^(0,n) = C(d-1, n+1).
 """
+import os
 import runpy
 from math import comb
 
-D = runpy.run_path("hodge-number.py")
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+D = runpy.run_path(os.path.join(HERE, "hodge-number.py"))
 m, n = 44, 6
 N = n + 2
 

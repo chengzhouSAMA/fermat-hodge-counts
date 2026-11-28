@@ -6,8 +6,10 @@ type set is closed under a -> u*a mod m.
 """
 import runpy
 from math import gcd
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
 
-D = runpy.run_path("hodge-number.py")
+D = runpy.run_path(os.path.join(HERE, "hodge-number.py"))
 r = D["scan"](44, 6, store=True)
 units = [u for u in range(1, 44) if gcd(u, 44) == 1]
 S = set(r["stable"])

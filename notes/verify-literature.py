@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """Self-check for the 2026-11 literature layer (notes/literature-2026-11.md + README edits)."""
 import io, sys
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 fails = []
 
@@ -11,9 +13,9 @@ def check(name, cond, extra=""):
         fails.append(name)
 
 
-lit = io.open("literature-2026-11.md", encoding="utf-8", newline="").read()
-readme = io.open("../README.md", encoding="utf-8", newline="").read()
-tsv = io.open("jumagulov-table11.tsv", encoding="utf-8", newline="").read().splitlines()
+lit = io.open(os.path.join(HERE, "literature-2026-11.md"), encoding="utf-8", newline="").read()
+readme = io.open(os.path.join(HERE, os.pardir, "README.md"), encoding="utf-8", newline="").read()
+tsv = io.open(os.path.join(HERE, "jumagulov-table11.tsv"), encoding="utf-8", newline="").read().splitlines()
 
 check("lit no U+FFFD", "\ufffd" not in lit)
 check("readme no U+FFFD", "\ufffd" not in readme)
