@@ -127,7 +127,7 @@ The preprint *The rational Hodge conjecture for CM abelian varieties* (OpenAI, 6
 
 It also sharpens what is missing. If H2 held for every $(m,n)$, the reduction would prove the Hodge conjecture for every Fermat hypersurface. Even-degree fourfolds are not settled in the published record — the same paper's appendix defers them to a companion, reporting forty primitive orbits still surviving up to degree 250 — so H2 cannot be closed by a general principle. It has to be built case by case, which is what the explicit Fermat literature has been doing since the 1990s.
 
-The numbers point the same way. `notes/level-n4.py` counts stable types by level: at $m=44$ the types using at most two distinct entries cover 421 of 1,843,141 dimensions (0.023 per cent), and in dimension six 1,471 of 822,935,947. Constructions that run through products of two Fermat curves cannot reach the rest. See [notes/cm-theorem-2026.md](notes/cm-theorem-2026.md).
+Level statistics look discouraging but prove less than they seem. `notes/level-n4.py` counts stable types by level: at $m=44$ the types using at most two distinct entries cover 421 of 1,843,141 dimensions (0.023 per cent), and in dimension six 1,471 of 822,935,947. That refutes only constructions through one or two Fermat curves: a product of $p$ curves carries characters of level at most $3p$, and `notes/h2-check.py` shows $3p$ already covers every stable type in both dimensions (100 per cent). Level counting therefore cannot rule out general curve-product constructions; see H2.4 in [notes/h2-ledger.md](notes/h2-ledger.md).
 
 ## Running it
 

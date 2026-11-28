@@ -15,6 +15,10 @@ DOCS = {
         "1,843,141", "822,935,947", "265,640,915,401", "Teorema 2.1.4",
         "README.zh.md", "DeepSeek V4.1 Flash", "The CM case", "DSH V41 Pro",
     ],
+    r"notes\h2-ledger.md": [
+        "H2.1", "H2.4", "H2.7", "100%",
+        "1,843,141", "822,935,947", "3p", "已否证",
+    ],
     r"notes\cm-theorem-2026.md": [
         "2608.18134", "2026-10-06", "H2", "H3", "1,843,141",
         "does not assert that the mathematical statement is false",
