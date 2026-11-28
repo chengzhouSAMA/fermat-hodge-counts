@@ -15,6 +15,10 @@ DOCS = {
         "1,843,141", "822,935,947", "265,640,915,401", "Teorema 2.1.4",
         "README.zh.md", "DeepSeek V4.1 Flash", "The CM case", "DSH V41 Pro",
     ],
+    r"notes\h2-shioda-notes.md": [
+        "Theorem 2.2", "joining lines", "Math. Ann.", "245",
+        "Compositio Math.", "1980", "二手", "P1",
+    ],
     r"notes\h2-ledger.md": [
         "H2.1", "H2.4", "H2.7", "100%",
         "1,843,141", "822,935,947", "3p", "已否证",
