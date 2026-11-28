@@ -10,6 +10,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = {
+    r"notes\h2-witness.md": ["1,738", "覆盖数", "9", "WITNESS_OK", "h2-witness.py"],
     r"notes\h2-census.md": [
         "例外度", "25", "66", "1738" if False else "1,738", "零平衡分裂", "留出",
         "h2-census.py", "h2-criterion.py", "h2-defect.py",
