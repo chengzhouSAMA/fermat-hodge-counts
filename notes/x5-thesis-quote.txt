@@ -1,0 +1,89 @@
+Exact quote — external check for m=5
+====================================
+
+Source: USM (Universidad Técnica Federico Santa María) graduate thesis PDF,
+        https://cris.usm.cl/server/api/core/bitstreams/c78c8fca-3359-4ea3-8667-8e15de8e865a/content
+Page:   58 (of 155)
+Read:   2026-11-22, extracted with pypdf from the downloaded PDF (1,303,332 bytes).
+
+Original sentence (Spanish, accents and TeX spacing preserved as extracted):
+
+  "... por ejemplo, (1,1,3,3,3,4) /∈ B_5^4 pues 2·(1,1,3,3,3,4) = (2,2,1,1,1,3) y
+   |(2,2,1,1,1,3)| = 2 ≠ 3, en consecuencia,
+   dim H^{2,2}_prim(X_5^4, Q) = 20 + 180 + 180 + 20 = 400
+   y H^{2,2}_prim(X_5^4, Q) ⊗_Q C proviene de la descomposición espectral de
+   H^{2,2}_prim(X_5^4) de los espacios propios asociados a los caracteres
+   α_1, α_2, α_3, α_4 y sus permutaciones."
+
+The four stable characters named just before that sentence:
+
+  α_1 = (1,1,1,4,4,4)    orbit size 6!/(3!·3!)   = 20
+  α_2 = (1,1,2,3,4,4)    orbit size 6!/(2!·2!)   = 180
+  α_3 = (1,2,2,3,3,4)    orbit size 6!/(2!·2!)   = 180
+  α_4 = (2,2,2,3,3,3)    orbit size 6!/(3!·3!)   = 20
+  total 400
+
+Why this matters
+----------------
+1. `notes/sheet-stable.py 5` returns 400 stable sheet-3 monomials. The thesis
+   returns 400 for the same variety, by an independent route (Shioda spectral
+   decomposition + stability of Hodge characters). This is an external check of
+   the counting rule on a case with φ(5) = 4, i.e. outside the trivial
+   φ(m) = 2 family (m = 3, 4, 6). Adding Π² gives dim_Q Hdg^{2,2}(X_5^4) = 401.
+2. The dimension is the SUM OF ORBIT SIZES (400 = 20+180+180+20), not the number
+   of orbits (4). That is exactly the rule derived in
+   notes/hodge-classes-count-2026-11-22.md §2, and it is why the earlier
+   "one dimension per orbit" rule (118,630) was wrong.
+3. The thesis states the criterion as
+       B_m^n = {α ∈ A_m^n : |t·α| = n/2 + 1 for all t ∈ (Z/mZ)^×}
+   which is literally the `sheet_stable()` test used here (|a| = 3m before
+   reduction, and every unit multiple must stay at weight 3). So the criterion is
+   the literature's, not an invention of this project.
+
+The theorem behind it (same thesis, page 53, "Teorema 2.1.4 (Shioda)")
+----------------------------------------------------------------------
+Verbatim, with the extracted line breaks kept as `|`:
+
+  i)  dim V(α) ∈ {0,1}, ∀α ∈ Ĝ_m^n.  Además, V(α) ≠ {0} si y solo si α ∈ A_m^n.
+  ii) H^{p,q}_prim(X_m^n) = ⊕_{α ∈ A_m^n, |α| = q+1} V(α).
+  iii) Suponga que n = 2p, entonces
+          (H^{p,p} ∩ H^n_prim(X_m^n, Q)) ⊗_Q C = ⊕_{α ∈ B_m^n} V(α)
+        donde  B_m^n = {α ∈ A_m^n : |t·α| = p+1, ∀t ∈ (Z/mZ)^×}.
+  iv) Suponga que n = 2p+1, entonces
+          ((H^{p,p+1} + H^{p+1,p}) ∩ H^n_prim(X_m^n, Q)) ⊗_Q C = ⊕_{α ∈ B_m^n} V(α)
+        donde  B_m^n = {α ∈ A_m^n : p+1 ≤ |t·α| ≤ p+2, ∀t ∈ (Z/mZ)^×}.
+
+Consequence used here: with n = 4 and p = 2, statement iii) says the rational
+(2,2)-part of the primitive cohomology becomes, after ⊗C, a direct sum of
+one-dimensional pieces indexed by B_m^4.  Count the pieces and you have the
+dimension over Q:
+
+    dim_Q Hdg^{2,2}_prim(X_m^4) = |B_m^4|.
+
+This is why the earlier "one dimension per Galois orbit" rule (118,630) was
+wrong: the dimension is the CARDINALITY OF B, which equals the sum of orbit
+sizes over the stable S_6 types (400 = 20+180+180+20 for m = 5), not the number
+of orbits.
+
+Also worth recording: this identity never uses the twist in σ_j(ω_a) = λ·ω_{ja}.
+Whatever λ is, the character α is still in B or not, so the count is untouched.
+The earlier worry ("if the Galois action carries a non-trivial twist, the count
+changes") applies to writing down an explicit rational *basis*, not to the
+dimension.
+
+Independent type-level check (done here, not in the thesis)
+-----------------------------------------------------------
+Page 58 also prints the eight weight-3 types of X_5^4 with their permutation
+counts. `notes/hodge-symmetry.py` now asserts, as executable tests:
+
+  4.4.4.1.1.1 → 20   4.4.3.2.1.1 → 180   4.3.3.3.1.1 → 60   4.4.2.2.2.1 → 60
+  4.3.3.2.2.1 → 180  3.3.3.3.2.1 → 30    4.3.2.2.2.2 → 30   3.3.3.2.2.2 → 20
+
+  sum = 580 = dim H^{2,2}_prim(X_5^4)      (matches `fermat-dimensions.py`)
+  8 types  = multiset_count(6, 15, 4)      (matches `hodge-symmetry.py`)
+  set equality with multiset_list(6, 15, 4)
+
+So the S_6 type decomposition is checked type-by-type against the literature,
+not merely in total.  (The thesis prints these as ascending tuples in [1,4]; the
+descending versions above are the same multisets.)
+

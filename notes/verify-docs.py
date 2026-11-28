@@ -1,0 +1,44 @@
+"""Minimal doc verification for the Hodge package (UTF-8 safe, run with python).
+
+Checks that the four documents exist, carry no U+FFFD (mojibake), and still
+contain the numbers and errata markers they are supposed to carry.  Exit code 1
+on any miss so it can be used as a gate.
+"""
+import io
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DOCS = {
+    "README.md": ["1,843,142", "1,843,141", "sheet-stable.py", "400", "x5-thesis-quote.txt", "Teorema 2.1.4", "类型级外部核对"],
+    r"notes\hodge-classes-count-2026-11-22.md": [
+        "1,843,142", "400", "1,751", "Kang", "X_44^6", "20 + 180 + 180 + 20", "Teorema 2.1.4", "|B_m^4|",
+    ],
+    r"notes\proof-attempt-2026-11-22.md": ["勘误", "1,843,142", "X_44^6"],
+    r"notes\galois-multiplicity-2026-11-22.md": ["已被同日自查推翻", "1,843,142", "勘误"],
+    r"notes\x5-thesis-quote.txt": [
+        "20 + 180 + 180 + 20 = 400", "B_m^n", "orbit size", "Teorema 2.1.4", "dim_Q Hdg^{2,2}_prim(X_m^4) = |B_m^4|",
+    ],
+}
+
+ok = True
+for rel, needles in DOCS.items():
+    path = ROOT + "\\" + rel
+    try:
+        with io.open(path, encoding="utf-8") as f:
+            text = f.read()
+    except OSError as exc:
+        ok = False
+        print(f"MISSING FILE {rel}: {exc}")
+        continue
+    if "\ufffd" in text:
+        ok = False
+        print(f"MOJIBAKE {rel}")
+    for n in needles:
+        if n not in text:
+            ok = False
+            print(f"MISSING {rel}: {n!r}")
+    print(f"{rel}: {len(text)} chars, {len(needles)} needles ok")
+
+print("DOCS_OK" if ok else "DOCS_FAIL")
+sys.exit(0 if ok else 1)

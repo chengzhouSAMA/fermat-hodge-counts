@@ -1,0 +1,13 @@
+# generated artefacts
+*.html
+notes/assets/
+notes/.thesis-full.txt
+__pycache__/
+*.pyc
+
+# toolchains are downloaded, never vendored
+lean/toolchain/
+
+# scratch / previews
+lean/_probe.lean
+notes/preview-*.png
