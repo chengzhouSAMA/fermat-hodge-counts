@@ -18,6 +18,10 @@
 
 需要 Python 3；Lean 部分可选，用 `lean/fetch-lean.ps1` 下载 4.36.0 工具链。`notes/md2pdf.py` 另需先跑 `notes/fetch-mathjax.ps1` 取回 2.1 MB 的 MathJax。命令清单见文末「复现命令」与报告第 11 节。
 
+### 已验证
+
+2026-11-28 从干净克隆（54 个文件）复跑：13 个校验脚本全部 exit 0（含 `hodge-number.py` 的八行回归、`diamond44.py` 的菱形闭合、`literature-census.py` 的九级比对、四份 PDF 的结构检查），`lean HodgeSheet.lean` exit 0，`#print axioms` 只有 `propext` 与 `Quot.sound`。
+
 ## 许可
 
 代码 MIT（`LICENSE`）；论文与报告文本 CC BY 4.0。
