@@ -43,7 +43,7 @@ DOCS = {
     ],
     r"notes\h2-residue.md": [
         "2m", "残余量", "990", "2,880", "7,200", "h2-anatomy33.py",
-    ],
+     "h2-verify33.py", "77,701",],
 }
 
 ok = True

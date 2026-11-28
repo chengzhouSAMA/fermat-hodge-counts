@@ -62,3 +62,23 @@ m=44 是 {2, 4, 6}。
 ## 6 复现
 
     python notes/h2-anatomy33.py      # ANATOMY33_OK
+
+## 6 独立验证（2026-11-28）
+
+`notes/h2-verify33.py` 用与 `h2-anatomy33.py` 不共享的代码路径重算：元组由 `itertools.combinations_with_replacement` 生成，判稳用定义级 `weight(u*a)=sum((u*a_i) mod m)/m`，分裂用 `itertools.combinations(range(6),3)` 取含下标 0 的代表，不调用旧脚本、不用 floor 判据。
+
+| 量 | m=33 | m=44 |
+|---|---|---|
+| 曲面字符 | 146 | 293 |
+| 稳定 6-类型 | 990 | 3,164 |
+| 一步 3+3 可达 | 986 | 3,154 |
+| 例外类型 | 4 | 10 |
+| 例外维数 | 2,880 | 7,200 |
+| 全空间 4-元组核对 | 31,776 | 77,701 |
+
+三条结论：
+1. 计数重算与台账逐位一致（990/4/2,880 与 3,164/10/7,200）。
+2. floor 判据 `sum(floor(u*a_i/m)) = 2(u-1)` 与定义级 weight 在全空间上等价：31,776 与 77,701 个有序 4-元组逐个通过，且 `R_u in {0, m, 2m, 3m, 4m}`。
+3. 4m 守恒 `R_u(q1) + R_u(q2) = 4m` 在全部 280 个候选 x 20 个单位上成立。
+
+复现：`python notes/h2-verify33.py`（VERIFY33_OK，约 3.4 秒）。
