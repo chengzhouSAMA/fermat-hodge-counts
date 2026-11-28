@@ -48,5 +48,5 @@ print("examples not closed:", notclosed[:3])
 json.dump({"exception_degrees": EXC, "types_total": tot, "valid_hist": sorted(vh.items()),
            "minfail_hist": sorted(mh.items()), "closed_under_neg": closed_ct,
            "per_m": {str(m): [[list(a), v, b, F] for a, v, b, F in summary[m]] for m in EXC}},
-          open(os.path.join(HERE, "h2-census-data.json"), "w"), indent=1)
+          (open(os.path.join(HERE, "h2-census-data.json"), "w") if os.access(HERE, os.W_OK) else open(os.devnull, "w")), indent=1)
 print("DEFECT_OK")
