@@ -14,7 +14,7 @@ def check(name, cond, extra=""):
 
 
 lit = io.open(os.path.join(HERE, "literature-2026-11.md"), encoding="utf-8", newline="").read()
-readme = io.open(os.path.join(HERE, os.pardir, "README.md"), encoding="utf-8", newline="").read()
+readme = io.open(os.path.join(HERE, os.pardir, "README.zh.md"), encoding="utf-8", newline="").read()
 tsv = io.open(os.path.join(HERE, "jumagulov-table11.tsv"), encoding="utf-8", newline="").read().splitlines()
 
 check("lit no U+FFFD", "\ufffd" not in lit)
